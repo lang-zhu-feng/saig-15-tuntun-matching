@@ -1,0 +1,21 @@
+第 15 题「顺路帮」独立实操素材
+发起人在武汉大学图书馆把热干面改成咖啡，首选从豚豚 002 变为 003，核对三人后发出邀请，003 在独立收件箱接单，另两条撤回，发起人刷新后订单仍为已接受。
+
+文件为操作实录.mp4，61.68 秒，1280×720，25 fps，H.264 yuv420p，无音轨。使用隔离库和两个正常登录的 Edge 窗口，连续采集 660 帧并按时间编码。指针随鼠标事件绘制。账号登录在片外完成，不含凭据、真实个人资料、Git 或发布画面。
+
+剪辑定位
+00–07 秒　003 查看公共服务点、半径、空闲及饮品标签并保存。
+07–21 秒　001 输入热干面、4 虚拟积分，点击图书馆编号，改为咖啡。
+21–38 秒　查看首选变化、300 米范围、三人四项评分，勾选并确认。
+38–43 秒　001 看到三人已投递和本轮倒计时。
+43–52 秒　切换独立窗口，003 查看本人的推荐理由、回复时限并接单。
+52–62 秒　001 核对一人接受、两人撤回，点击同步并重新载入页面。
+
+代码定位
+接单设置由 r3/ui.js 的 prefs、preferences、actions.prefs 保存，r3/map.js 的 chooseSite、mapRange 与 r3/common.js 的 meters 处理公共点和直线距离。
+r3/ui.js 的 onEdit、refreshRank、rankCard 生成预览，intent.js 的 parse 识别标签。actions.create 和 actions.next 处理确认，inbox 和 actions.answer 处理接单，timeline、progress 与 roundView 展示派发过程。
+r3/main.js 的 call、load、recover 通过 POST /api 访问 server.cjs 的 api。操作名包括 prefs、previewRank、create、next、state、opened、answer 和 receipt。r3/match.cjs 的 plan、rank、previewRank、dispatch、send、answer、view 完成匹配、投递、撤回和读取。
+config.cjs 设置端口与持久化位置。store.cjs 的 openStore、transact 管理 community.sqlite。members、authenticated 保存独立账号和会话摘要，profiles 保存设置，proofs 保存短期预览凭证，tasks、rounds、invitations 保存求助、名单快照与答复，messages、receipts、audit 保存消息、提交回执和操作记录。
+
+录制库核对
+订单 dfaa0433-df18 在确认前有 0 条邀请，确认后第一轮 3 条，003 已接受，002、004 已撤回。刷新和片外退出重登均看到原结果。已完整解码 1542 帧并在 Edge 跳转播放。视频为单轮实操，全拒扩围和超时可用 node acceptance08.cjs 复测。
